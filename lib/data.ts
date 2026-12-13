@@ -353,6 +353,37 @@ export const projects: Project[] = [
     ],
   },
   {
+    name: "Edith: Self Hosted Design Editor",
+    category: "Full-Stack",
+    problem:
+      "I was paying for Canva every month just to make social graphics, simple posters and one page docs. The core of what I used is a canvas, text, shapes, images and a few exports, so I wanted my own editor that does the same job for free, keeps my designs on my own device and costs nothing to host.",
+    approach:
+      "Built Edith in Next.js, TypeScript and Tailwind with Fabric.js as the canvas engine and Zustand for editor state. Everything runs in the browser: designs are saved to IndexedDB, uploads are stored as blobs, and export goes to PNG (transparent or solid), JPG, a multi page PDF through pdf-lib, or a video (MP4 or WebM) with page transitions. Background removal runs on device with the U2Net model on ONNX Runtime Web, so no image ever leaves the machine. Around the canvas sit a properties panel, a layers panel with grouping and locking, a selection toolbar, rulers and zoom, multi page designs with a grid view and present mode, starter templates, Google Fonts on demand, stock photos and videos from Pexels and Unsplash, and a QR code generator. I planned and built it with Claude Code and four focused subagents (canvas engine, editor UI, feature builder and image AI), each owning one layer of the app.",
+    outcome:
+      "A working design editor with no accounts, no backend and no running cost, covering the Canva features I actually used: templates, text and shapes, image editing with background removal, multi page designs, and export to images, PDF and video. It builds cleanly with type checks passing, and the source is public on GitHub.",
+    year: "2026",
+    status: "In progress",
+    href: "https://github.com/rjbeso-dev/Edith",
+    tags: ["Next.js", "React", "TypeScript", "Fabric.js", "Zustand", "IndexedDB", "ONNX Runtime Web", "pdf-lib", "Claude Code subagents"],
+    screenshots: [
+      {
+        src: "/case-studies/edith/01-editor.jpg",
+        alt: "Edith editor in light mode with a Sale Poster template on the canvas, the SALE headline selected with resize handles, a text toolbar along the top (font, size, bold, italic, alignment, Effects, Position), a Properties panel on the right with fill, opacity, outline, shadow, font and letter spacing, and a Layers panel listing Text 2, Text 1, Circle and Rectangle",
+        caption: "The editor, a template on the canvas with a text layer selected: a text toolbar on top, properties and layers on the right.",
+      },
+      {
+        src: "/case-studies/edith/02-elements.jpg",
+        alt: "Edith with the Elements panel open on the left, showing Shapes, Graphics, Tables, Stock photos, Stock videos and QR code tiles with a search box, beside a 1920 by 1080 Title Slide template reading Presentation Title",
+        caption: "The Elements panel: shapes, graphics, tables, stock photos and videos, and a QR code generator.",
+      },
+      {
+        src: "/case-studies/edith/03-export.jpg",
+        alt: "Edith Export design dialog listing PNG (transparent), PNG (solid background), JPG, PDF and Video (MP4 / WebM), with Cancel and Export buttons",
+        caption: "Export to PNG, JPG, a multi page PDF or a video, all rendered in the browser.",
+      },
+    ],
+  },
+  {
     name: "AI Inbox & Meeting Automation",
     category: "AI Automation",
     problem:
@@ -363,7 +394,7 @@ export const projects: Project[] = [
       "On the inbox side: 20 emails processed in about 50 seconds at roughly $0.015 per run, with three sendable reply variations per item in the founder's voice. On the meeting side: a recording goes in and a structured Decisions Log plus assigned Action Items come out, so follow-ups stop falling through the cracks. Eight distinct n8n quirks debugged from production-style errors during the build, each captured as a worked example of senior-level diagnosis. Nudge Bot and Weekly Brief in progress.",
     year: "2026",
     status: "Case study",
-    href: "#",
+    href: "https://github.com/rjbeso-dev/operator-os",
     tags: ["n8n", "Claude Haiku 4.5", "OpenAI Whisper", "Notion API", "JavaScript", "Meeting automation", "Multi-LLM orchestration", "Defensive design"],
     screenshots: [
       {
@@ -425,7 +456,7 @@ export const projects: Project[] = [
       "One deal in → a project workspace with a tailored brief and a venue-specific agenda out, in about 10 seconds. Tested against three synthetic deals of decreasing note quality: the two rich ones produce Complete briefs with specific agendas; the vague 10-minute intro call correctly flags Needs Review on every run, listing exactly what's missing instead of guessing. Built to mirror an AI-architect assessment for an Australian hospitality-design group — designed on paper, then shipped as working software.",
     year: "2026",
     status: "Case study",
-    href: "#",
+    href: "https://github.com/rjbeso-dev/studio-ops",
     tags: ["n8n", "Claude Haiku 4.5", "Notion API", "JavaScript", "Multi-agent", "Human-in-the-loop", "Defensive design"],
     screenshots: [
       {
@@ -561,17 +592,58 @@ export const projects: Project[] = [
     ],
   },
   {
+    name: "Mountain View Anilao: Guesthouse Landing Page",
+    category: "Site",
+    problem:
+      "A 3 room guesthouse in Mabini, Batangas was listed on Airbnb and took bookings over Facebook Messenger, but had no page of its own that showed why to stay there: a sunrise hike up Mt. Gulugod Baboy and the Anilao reef, both minutes from the gate. Guests also asked the same booking questions over and over in chat.",
+    approach:
+      "Designed the page as a descent from the summit (525 m) to the reef (30 m below), with an altitude meter on the side that drops as you scroll. A two night itinerary is drawn as an elevation profile from the summit to below the surface, the three rooms each get a photo carousel and a per person price, and the location section uses an illustrated contour map with walking times. Instead of a booking backend, guests fill in a short inquiry builder that writes the owner's booking message, copies it and opens Messenger, so nothing is sent from the page. Built in Next.js 16, React 19, TypeScript and Tailwind CSS 4 as a static page, with a copy check script that keeps the text day neutral because guests can book any day of the week.",
+    outcome:
+      "A live, static landing page on Vercel that sells the stay (under PHP 900 per person, per night when the room is full) and turns a booking into one pasted message the owner can answer right away. No backend, no running cost, and the owner can swap in new photos without touching the layout.",
+    year: "2026",
+    status: "Live",
+    href: "https://mountain-view-anilao.vercel.app",
+    tags: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Static site", "Editorial design", "Vercel"],
+    screenshots: [
+      {
+        src: "/case-studies/mountain-view-anilao/01-hero.jpg",
+        alt: "Mountain View Anilao hero with the headline Sleep between the ridge and the reef, a Mabini, Batangas location chip, Plan your trip and See the rooms buttons, an illustrated green mountain with a summit flag at 525 m, a gold Under PHP 900 badge, contour lines and an altitude meter down the right edge",
+        caption: "The hero, the page starts at the summit and an altitude meter on the right tracks the descent as you scroll.",
+      },
+      {
+        src: "/case-studies/mountain-view-anilao/02-trip.jpg",
+        alt: "Your trip section headed Summit at sunrise. Reef by ten., with an elevation profile across three days rising to the summit at stop 5 and dipping below sea level at stop 7, above a timed itinerary for Day 1, Day 2 and Day 3",
+        caption: "A two night itinerary drawn as an elevation profile, from the summit at sunrise to below the surface by mid morning.",
+      },
+      {
+        src: "/case-studies/mountain-view-anilao/03-rooms.jpg",
+        alt: "Rooms section headed A room for every kind of group, three room cards with photo carousels, nightly prices, an under PHP 900 per person chip, bed diagrams and a Check dates button for each room",
+        caption: "Three rooms, each with a photo carousel, the per person price and a bed diagram so groups can pick fast.",
+      },
+      {
+        src: "/case-studies/mountain-view-anilao/04-location.jpg",
+        alt: "Location section headed Minutes from everything you came for, listing 5 min sunrise hike, 4 min freediving, 2 min coffee and 1 min snacks, beside an illustrated contour map with the guesthouse pin, the trail jump off and the freediving site",
+        caption: "Where it is, walking times and an illustrated contour map instead of an embedded map.",
+      },
+      {
+        src: "/case-studies/mountain-view-anilao/05-booking.jpg",
+        alt: "Book your stay section in deep ocean blue headed Your trip starts with one message, a form for name, arrival and departure dates, adults, kids and preferred room, beside a live Messenger style preview of the booking message and a Copy message and open Messenger button",
+        caption: "The booking builder writes the message, copies it and opens Messenger. Nothing is sent from the page.",
+      },
+    ],
+  },
+  {
     name: "Portfolio (this site)",
     category: "Site",
     problem:
       "Most developer portfolios are template-shaped or undersell the work. I wanted one that reads like the way I actually think — clean, opinionated, and honest about how I use AI.",
     approach:
-      "Built with Next.js 15, TypeScript, Tailwind, and Framer Motion. Custom theme system with light/dark, scroll-driven animations, marquee tech stack, and a process section that tells the truth about my workflow.",
+      "Built with Next.js 16, TypeScript, Tailwind, and Framer Motion. Custom theme system with light/dark, scroll-driven animations, marquee tech stack, and a process section that tells the truth about my workflow.",
     outcome:
       "A site that doubles as both a portfolio and a working code sample.",
     year: "2026",
     status: "Live",
-    href: "#",
+    href: "https://github.com/rjbeso-dev/portfolio",
     tags: ["Next.js", "TypeScript", "Tailwind", "Framer Motion"],
     screenshots: [
       {
